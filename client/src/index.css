@@ -1,0 +1,170 @@
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --on-primary: #ffffff;
+  --secondary: #ec4899;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+[data-dark-mode='true'] {
+  --background: #0f172a;
+  --surface: #1e293b;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+}
+
+/* Theme Variatons */
+/* Default/Helper Colors for dots */
+:root {
+  --blue: #3b82f6;
+  --red: #ef4444;
+  --yellow: #eab308;
+  --green: #22c55e;
+  --purple: #a855f7;
+}
+
+[data-theme='blue'] { --primary: var(--blue); --primary-hover: #2563eb; --on-primary: #ffffff; }
+[data-theme='red'] { --primary: var(--red); --primary-hover: #dc2626; --on-primary: #ffffff; }
+[data-theme='yellow'] { --primary: var(--yellow); --primary-hover: #ca8a04; --on-primary: #0f172a; }
+[data-theme='green'] { --primary: var(--green); --primary-hover: #16a34a; --on-primary: #ffffff; }
+[data-theme='purple'] { --primary: var(--purple); --primary-hover: #9333ea; --on-primary: #ffffff; }
+
+/* Dark mode overrides for specific themes to ensure contrast */
+[data-dark-mode='true'][data-theme='yellow'] { --on-primary: #0f172a; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+button {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+  opacity: 0.9;
+}
+
+button.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+button.secondary:hover {
+  background: var(--background);
+}
+
+input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+input:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.badge-primary { background: var(--primary); color: var(--on-primary); }
+.badge-success { background: #10b981; color: white; }
+.badge-warning { background: #f59e0b; color: white; }
+.badge-danger { background: #ef4444; color: white; }
+
+/* Dark mode badge adjustments */
+[data-dark-mode='true'] .badge-success { background: #064e3b; color: #34d399; }
+[data-dark-mode='true'] .badge-warning { background: #78350f; color: #fbbf24; }
+[data-dark-mode='true'] .badge-danger { background: #7f1d1d; color: #f87171; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Theme Switcher Styles */
+.theme-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+.theme-dot:hover { transform: scale(1.1); }
+.theme-dot.active { border-color: var(--text); border-width: 3px; }
