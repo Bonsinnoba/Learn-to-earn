@@ -36,7 +36,7 @@ async function test() {
     const cLoginRes = await fetch(`${API_BASE}/child/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'Iven', pin: '1234' })
+        body: JSON.stringify({ childId: childData.id, pin: '1234' })
     });
     const cLoginData = await cLoginRes.json();
     childToken = cLoginData.token;
@@ -78,6 +78,35 @@ async function test() {
         },
         body: JSON.stringify({ title: 'TV Time', coin_cost: 10 })
     });
+
+    console.log('9. Testing Create Evaluation...');
+    const evalRes = await fetch(`${API_BASE}/evaluations`, {
+        method: 'POST',
+        headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${parentToken}`
+        },
+        body: JSON.stringify({ 
+            title: 'Math Quiz', 
+            description: '1+1=?', 
+            duration_minutes: 5, 
+            reward_coins: 100,
+            questions: [{ question_text: 'What is 1+1?', options: ['1','2','3','4'], correct_answer: '2' }]
+        })
+    });
+    const evalData = await evalRes.json();
+    console.log('Eval Created:', evalData);
+
+    console.log('10. Testing Submit Evaluation...');
+    await fetch(`${API_BASE}/evaluations/${evalData.id}/submit`, {
+        method: 'POST',
+        headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${childToken}`
+        },
+        body: JSON.stringify({ answers: { 1: '2' }, time_spent_seconds: 10, score: 1 })
+    });
+    console.log('Eval Submitted');
 
     console.log('API Verification Complete.');
 }

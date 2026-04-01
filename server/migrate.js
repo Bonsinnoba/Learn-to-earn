@@ -21,6 +21,13 @@ async function migrate() {
     }
 
     try {
+        await db.run('ALTER TABLE Children ADD COLUMN avatar_url TEXT');
+        console.log('Added avatar_url column to Children');
+    } catch (e) {
+        console.log('avatar_url column might already exist');
+    }
+
+    try {
         await db.run('CREATE UNIQUE INDEX idx_family_code ON Users(family_code)');
         console.log('Added unique index on family_code');
     } catch (e) {
